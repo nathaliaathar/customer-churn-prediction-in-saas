@@ -33,6 +33,10 @@ The score in that table is average precision: it only cares about the rare custo
 
 Because only 3 in 100 customers leave, the chosen model is trained on a balanced sample, with the same number of people who leave and people who stay. That stops it from ignoring the cancellations. The probability shown in the app is then corrected back to the real 3.2% rate. The raw model number is still available, under "Model details".
 
+The corrected probabilities hold up. Scored on customers the model did not train on, a group shown about 2% churns at about 2%, and the riskiest group, shown 10.3%, churns at 11.2%.
+
+![Calibration curve](reports/images/calibration_curve.png)
+
 ## What the data says to do
 
 The violet bar in each chart is the group most likely to leave. The dashed line is the 3.2% average.
@@ -51,7 +55,7 @@ The same model gives almost no weight to age, gender, or device. Those are not c
 The notebooks choose the model. The dashboard is what a customer success manager would use on Monday morning, in the spirit of tools like Gainsight and ChurnZero.
 
 - **Accounts at risk.** The team sets how many accounts it can contact this week. The app marks that many as high risk, shows the monthly revenue on the list, and suggests one action per account.
-- **Customer 360.** One customer: the chance they leave, the habits that raise or lower that chance, a playbook, and a what-if test. Turning on auto-renew, or bringing a quiet customer back, updates the probability on the spot.
+- **Customer 360.** One customer: the chance they leave, the habits that raise or lower that chance, a playbook, and a what-if test. Turning on auto-renew, or bringing a quiet customer back, updates the probability on the spot. That shows how the score reacts, not the proven effect of the action, so an action should be tested on a small group first.
 
 **[Open the live app](https://customer-churn-prediction-in-saas.streamlit.app/)**, no install needed. To run it locally:
 
@@ -74,4 +78,4 @@ streamlit run app/app.py
 | `models/logistic_regression_rus.joblib` | The saved model behind the dashboard |
 | `references/01_data_dictionary.md` | Every column, in plain language |
 
-Open the notebooks from the `notebooks/` folder. Paths live in `notebooks/src/config.py`.
+The notebooks also compare LightGBM and XGBoost, so install `pip install -r requirements-notebooks.txt` before running them. Open the notebooks from the `notebooks/` folder. Paths live in `notebooks/src/config.py`.

@@ -145,7 +145,10 @@ for tab, columns in zip(tabs, scoring.FEATURE_GROUPS.values()):
 
 with st.expander("What-if simulator: what would change the risk?", expanded=onboarding.active_step_id() == "what_if"):
     st.markdown(
-        '<div class="muted">Change the levers your team controls and re-score this customer.</div>',
+        '<div class="muted">Change the levers your team controls and re-score this customer. '
+        "This shows how the model's score reacts, not the proven effect of the action: "
+        "customers who turn on auto-renew may differ in ways the data does not capture. "
+        "Test an action with a small experiment before rolling it out.</div>",
         unsafe_allow_html=True,
     )
     with st.form("what_if"):
