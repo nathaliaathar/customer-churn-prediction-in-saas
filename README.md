@@ -11,7 +11,7 @@ The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadi
 
 ![Confusion matrix of the final model](reports/images/confusion_matrix.png)
 
-The final model catches **68%** of the customers who leave (2,171 of 3,200). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
+Scored on a test set of 20,000 customers it never saw, the final model catches **65%** of the customers who leave (415 of 640). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
 
 ## The decision a recruiter should look for
 
@@ -30,6 +30,8 @@ So the project tries several models and keeps the one that does two jobs at once
 | Decision tree, XGBoost, and other standard classifiers | Tried in the same comparison | None beat logistic regression on the ranking | No |
 
 The score in that table is average precision: it only cares about the rare customers who leave, and about whether they rank above everyone else. A random list scores about 0.03. Logistic regression scores about 0.11. LightGBM was close, and both catch about 2 in 3 churners, so the extra complexity did not buy a better list. Logistic regression won the comparison and stayed explainable, which is why the action plan and the dashboard are built on it.
+
+Those scores come from the cross-validation used to pick the model, so they are slightly optimistic. To check, 20% of the customers were set aside before any choice was made, and the whole selection was repeated on the other 80%. On that untouched 20%, the model scores **0.103** (random: 0.032), and the riskiest 1 in 5 customers hold **50%** of those who leave.
 
 Because only 3 in 100 customers leave, the chosen model is trained on a balanced sample, with the same number of people who leave and people who stay. That stops it from ignoring the cancellations. The probability shown in the app is then corrected back to the real 3.2% rate. The raw model number is still available, under "Model details".
 

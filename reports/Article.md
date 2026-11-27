@@ -26,7 +26,7 @@ The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadi
 
 With only 3% of customers leaving, a model that predicts "nobody leaves" is 97% accurate and completely useless. It finds none of the customers we care about.
 
-Instead, I measured how well each model puts the real churners **at the top of the list** (a metric called average precision). A random list scores about 0.03. My chosen model scores about 0.11, roughly **3 times better than chance**.
+Instead, I measured how well each model puts the real churners **at the top of the list** (a metric called average precision). A random list scores about 0.03. My chosen model scores about 0.11, roughly **3 times better than chance**. To make sure that number was not flattered by the model selection itself, I set aside 20% of the customers before choosing anything. On those unseen customers, the model still scores 0.10.
 
 ## The choice: a model a manager can trust
 
