@@ -10,7 +10,7 @@
 - Contacting the riskiest 1 in 5 customers reaches **52%** of everyone who would leave. Picking people at random reaches 20%.
 - The three strongest warning signs: no login for a month, being in the first 6 months, and visiting the cancellation page.
 - I chose a simple, explainable model over a complex one because it ranked customers just as well **and** a manager can read why each customer is on the list.
-- The result is a dashboard a customer success team could open on Monday morning.
+- The result is a dashboard a customer success team could open on Monday morning. [Try the live app](https://customer-churn-prediction-in-saas.streamlit.app/).
 
 ---
 
@@ -64,7 +64,7 @@ What does **not** matter: age, gender, and device carry almost no weight. They a
 
 ## From model to tool: the dashboard
 
-A model in a notebook does not save customers. So I built a Streamlit dashboard in the spirit of tools like Gainsight and ChurnZero.
+A model in a notebook does not save customers. So I built a Streamlit dashboard in the spirit of tools like Gainsight and ChurnZero. You can [open the live app](https://customer-churn-prediction-in-saas.streamlit.app/) and try it yourself, no install needed.
 
 **Accounts at risk.** The team sets how many accounts it can contact this week. The app flags that many as high risk, shows the revenue on the line, and suggests one action per account.
 
@@ -82,7 +82,9 @@ A model in a notebook does not save customers. So I built a Streamlit dashboard 
 - **Simple can win.** The explainable model was as good as the complex ones, and far more useful.
 - **Deliver a tool, not just a score.** The value is in a list a team can act on this week.
 
-## See the code
+## Try the app and see the code
+
+The dashboard is live: [customer-churn-prediction-in-saas.streamlit.app](https://customer-churn-prediction-in-saas.streamlit.app/)
 
 The full project, with notebooks, the saved model, and the dashboard, is on GitHub: [customer-churn-prediction-in-saas](https://github.com/nathaliaathar/customer-churn-prediction-in-saas)
 
