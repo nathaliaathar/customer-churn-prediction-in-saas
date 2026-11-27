@@ -3,6 +3,7 @@
 ![100,000 customers](https://img.shields.io/badge/customers-100%2C000-6D28D9)
 ![3.2% leave](https://img.shields.io/badge/customers_who_leave-3.2%25-6D28D9)
 ![Logistic regression](https://img.shields.io/badge/chosen_model-logistic_regression-4C1D95)
+[![Open the app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://customer-churn-prediction-in-saas.streamlit.app/)
 
 A subscription company loses a customer every time someone cancels. Winning a new customer costs more than keeping one, but a success team cannot call everyone. This project ranks the customers most likely to leave, explains why, and turns that list into a weekly plan.
 
@@ -47,6 +48,8 @@ The notebooks choose the model. The dashboard is what a customer success manager
 
 - **Accounts at risk.** The team sets how many accounts it can contact this week. The app marks that many as high risk, shows the monthly revenue on the list, and suggests one action per account.
 - **Customer 360.** One customer: the chance they leave, the habits that raise or lower that chance, a playbook, and a what-if test. Turning on auto-renew, or bringing a quiet customer back, updates the probability on the spot.
+
+**[Open the live app](https://customer-churn-prediction-in-saas.streamlit.app/)**, no install needed. To run it locally:
 
 ```bash
 pip install -r requirements.txt
