@@ -9,6 +9,10 @@ A subscription company loses a customer every time someone cancels. Winning a ne
 
 The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadinathr/subscription-churn-prediction-dataset): 100,000 customers, one row each, with how they use the product, how they pay, and how they feel about the service. About **3 in 100 cancel**.
 
+![Confusion matrix of the final model](reports/images/confusion_matrix.png)
+
+The final model catches **68%** of the customers who leave (2,171 of 3,200). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
+
 ## The decision a recruiter should look for
 
 Accuracy is the wrong score here. A model that never flags anyone is 97% accurate and still useless, because it finds none of the customers who leave.
