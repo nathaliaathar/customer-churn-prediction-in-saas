@@ -31,11 +31,11 @@ So the project tries several models and keeps the one that does two jobs at once
 
 The score in that table is average precision: it only cares about the rare customers who leave, and about whether they rank above everyone else. A random list scores about 0.03. Logistic regression scores about 0.11. LightGBM was close, and both catch about 2 in 3 churners, so the extra complexity did not buy a better list. Logistic regression won the comparison and stayed explainable, which is why the action plan and the dashboard are built on it.
 
-Those scores come from the cross-validation used to pick the model, so they are slightly optimistic. To check, 20% of the customers were set aside before any choice was made, and the whole selection was repeated on the other 80%. On that untouched 20%, the model scores **0.103** (random: 0.032), and the riskiest 1 in 5 customers hold **50%** of those who leave.
+The 20% test was cut off before any choice. The scaler groups, the model comparison, and the grid search use the other 80% only. On the untouched 20%, the model scores **0.103** (random: 0.032), and the riskiest 1 in 5 customers hold **50%** of those who leave.
 
 Because only 3 in 100 customers leave, the chosen model is trained on a balanced sample, with the same number of people who leave and people who stay. That stops it from ignoring the cancellations. The probability shown in the app is then corrected back to the real 3.2% rate. The raw model number is still available, under "Model details".
 
-The corrected probabilities hold up. Scored on customers the model did not train on, a group shown about 2% churns at about 2%, and the riskiest group, shown 10.3%, churns at 11.2%.
+The corrected probabilities hold up. Scored on customers the model did not train on, a group shown about 2% churns at about 2%, and the riskiest group, shown 10.0%, churns at 11.2%.
 
 ![Calibration curve](reports/images/calibration_curve.png)
 
@@ -48,7 +48,7 @@ The violet bar in each chart is the group most likely to leave. The dashed line 
 - Customers who have not logged in for a month leave **3.6 times** more often than customers who logged in this week. Reach them before they go quiet.
 - Customers in their first 6 months leave **3.3 times** more often than customers who have stayed more than 3 years. The first months are where onboarding pays off.
 - Three or more visits to the cancellation page mean a **13.4%** chance of leaving, against **2.6%** for customers who never opened it. That page should offer a pause, a cheaper plan, or a call.
-- Working the list from the top is the point of the model. Contacting the riskiest **1 in 5** customers reaches **52%** of everyone who leaves. Contacting people at random would reach 20%.
+- Working the list from the top is the point of the model. Contacting the riskiest **1 in 5** customers reaches **53%** of everyone who leaves in the training ranking, and **50%** in the untouched test. Contacting people at random would reach 20%.
 
 The same model gives almost no weight to age, gender, or device. Those are not campaign ideas.
 

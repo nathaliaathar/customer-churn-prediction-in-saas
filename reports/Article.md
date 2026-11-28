@@ -37,7 +37,7 @@ I tried the usual candidates: logistic regression, a decision tree, XGBoost, Lig
 | LightGBM | A more complex tree model | Close, about 0.10 | No. It does not say which habit mattered |
 | Decision tree, XGBoost, and the others | Tried in the same comparison | None beat logistic regression | No |
 
-Those 0.11 and 0.10 come from the same cross-validation I used to pick a winner, so they are a little flattering. To check, I locked away 20% of the customers **before** choosing anything, repeated the whole selection on the other 80%, and scored the winner once on the 20,000 people it had never seen.
+Those 0.11 and 0.10 come from cross-validation on the training customers. The test was already gone by then: I locked away 20% of the customers before choosing the scaler groups, the model, or its settings, and every choice was made on the other 80% only. The winner is scored once on the 20,000 people it had never seen.
 
 On that untouched test, the score is **0.103** against **0.032** for a random list. The model catches **65%** of the customers who leave, 415 of 640. The cost is false alarms: 32% of the people who stay are flagged too. That is exactly why the team should not call everyone the model flags. They should start at the top of the list and stop when the week runs out.
 
@@ -52,7 +52,7 @@ A manager can read it. Every habit has one weight. A long silence pushes the ris
 
 Because only 3 in 100 customers leave, I trained the model on a balanced sample, with the same number of people who leave and people who stay. Otherwise it learns to ignore the cancellations. The probability shown in the app is then corrected back to the real 3.2% rate.
 
-A corrected number is only useful if it means what it says. I checked. Among customers the model did not train on, a group shown about a 2% chance really does leave at about 2%. The riskiest group, shown 10.3%, leaves at 11.2%. The points sit on the diagonal.
+A corrected number is only useful if it means what it says. I checked. Among customers the model did not train on, a group shown about a 2% chance really does leave at about 2%. The riskiest group, shown 10.0%, leaves at 11.2%. The points sit on the diagonal.
 
 ![Calibration curve](images/calibration_curve.png)
 *If the app says 10%, about 10% of those customers leave.*
@@ -69,7 +69,7 @@ The violet bar in each chart is the group most likely to leave. The dashed line 
 
 **Treat the cancellation page as a last conversation.** Three or more visits mean a **13.4%** chance of leaving, against **2.6%** for someone who never opened it. That page should offer a pause, a cheaper plan, or a person.
 
-**Work down from the top, then stop.** On the chart above, contacting the riskiest 1 in 5 customers reaches **52%** of everyone who leaves. On the 20,000 customers locked away before I chose the model, that share is **50%**. Calling the same number of people at random reaches 20%.
+**Work down from the top, then stop.** On the chart above, contacting the riskiest 1 in 5 customers reaches **53%** of everyone who leaves. On the 20,000 customers locked away before any choice, that share is **50%**. Calling the same number of people at random reaches 20%.
 
 And a few things I would not spend a campaign on: age, gender, and device. The model gives them almost no weight. Longer contracts go with *less* churn, both in the model and in the raw data, so offering a monthly customer a longer plan is worth a small test, not a blanket change.
 

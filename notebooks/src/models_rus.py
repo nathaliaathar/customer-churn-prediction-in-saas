@@ -9,26 +9,14 @@ from imblearn.under_sampling import RandomUnderSampler
 RANDOM_STATE = 42
 
 #1
-def build_classification_pipeline(classifier, preprocessor=None):
+def build_classification_pipeline(classifier, preprocessor=None, undersample=True):
+    steps = []
     if preprocessor is not None:
-        pipeline = Pipeline(
-            [
-                ("preprocessor", preprocessor),
-                ("sampler", RandomUnderSampler(random_state=RANDOM_STATE)),
-                ("classifier", classifier),
-            ]
-        )
-    else:
-        pipeline = Pipeline(
-            [
-                ("sampler", RandomUnderSampler(random_state=RANDOM_STATE)),
-                ("classifier", classifier),
-            ]
-        )
-
-    model = pipeline
-
-    return model
+        steps.append(("preprocessor", preprocessor))
+    if undersample:
+        steps.append(("sampler", RandomUnderSampler(random_state=RANDOM_STATE)))
+    steps.append(("classifier", classifier))
+    return Pipeline(steps)
 
 #2
 def train_and_validate_classification_model(
@@ -37,11 +25,13 @@ def train_and_validate_classification_model(
     cv,
     classifier,
     preprocessor=None,
+    undersample=True,
 ):
 
     model = build_classification_pipeline(
         classifier,
         preprocessor,
+        undersample=undersample,
     )
 
     scores = cross_validate(
