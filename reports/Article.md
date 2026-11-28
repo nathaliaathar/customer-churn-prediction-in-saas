@@ -87,7 +87,7 @@ A ranking in a notebook does not save a customer. So I built the thing a success
 ![Customer 360 dashboard](images/dashboard_customer_360.png)
 *Why this customer is high risk, and the playbook for keeping them.*
 
-## What I would want a hiring manager to notice
+## Important to notice
 
 The interesting part was not the algorithm. It was refusing a flattering score. Accuracy made a useless model look excellent. The ranking score made the choice obvious, and a test set locked away before that choice kept the result honest.
 
