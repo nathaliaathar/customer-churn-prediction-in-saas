@@ -719,29 +719,9 @@ def _save(path, fig):
 
 
 def main():
-    # Title: Build the offer-policy artifacts
-    # Explanation: Read the treated customers and write the validation and test outputs.
-    from src.config import IMAGES_DIR, REPORTS_DIR, TREATED_DATA
-
-    df = pd.read_parquet(TREATED_DATA)
-    summary, scores, tables, _ = run_policy(df)
-    save_artifacts(summary, scores, tables, REPORTS_DIR / "decision")
-    save_default_charts(scores, tables, IMAGES_DIR)
-    print(json.dumps({k: summary[k] for k in (
-        "selected_model",
-        "precision_at_10_winner",
-        "same_winner_on_average_precision_and_top_10",
-        "calibration_method",
-        "brier_uncalibrated_validation",
-        "brier_calibrated_validation",
-        "brier_calibrated_test",
-        "average_precision_selected_cv",
-        "average_precision_calibrated_test",
-        "recommended_on_validation",
-        "f1_preferred_fraction_on_validation",
-        "test_at_validation_policy",
-        "experiment",
-    )}, indent=2))
+    # Title: Refuse a second campaign entry point
+    # Explanation: The study module is the only training path.
+    raise SystemExit("Run python -m src.study. This file keeps the profit math and is not a second model.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,158 @@
+[
+  {
+    "customer_id": "CUST-008006",
+    "probability": 0.3417829476253373,
+    "top_contributions": [
+      {
+        "feature": "power__last_login_days_ago",
+        "shap": 1.101170461974107
+      },
+      {
+        "feature": "min_max__tenure_months",
+        "shap": 0.811600729517211
+      },
+      {
+        "feature": "power__cancellation_page_visits",
+        "shap": 0.5657371573825013
+      },
+      {
+        "feature": "min_max__feature_usage_score",
+        "shap": 0.4367436270085198
+      },
+      {
+        "feature": "power__payment_failures_count",
+        "shap": 0.32885902146568324
+      }
+    ]
+  },
+  {
+    "customer_id": "CUST-031316",
+    "probability": 0.24595414319144737,
+    "top_contributions": [
+      {
+        "feature": "min_max__tenure_months",
+        "shap": 0.7482686398162972
+      },
+      {
+        "feature": "power__cancellation_page_visits",
+        "shap": 0.5999950844465077
+      },
+      {
+        "feature": "power__last_login_days_ago",
+        "shap": 0.46326113564443705
+      },
+      {
+        "feature": "min_max__email_open_rate_pct",
+        "shap": 0.38084459404033577
+      },
+      {
+        "feature": "min_max__feature_usage_score",
+        "shap": 0.3448312523978881
+      }
+    ]
+  },
+  {
+    "customer_id": "CUST-028987",
+    "probability": 0.23237621586788526,
+    "top_contributions": [
+      {
+        "feature": "power__last_login_days_ago",
+        "shap": 0.8985093727610528
+      },
+      {
+        "feature": "power__cancellation_page_visits",
+        "shap": 0.5657371573825013
+      },
+      {
+        "feature": "min_max__tenure_months",
+        "shap": 0.49494028101264176
+      },
+      {
+        "feature": "min_max__feature_usage_score",
+        "shap": 0.2868864944911854
+      },
+      {
+        "feature": "activity_trend",
+        "shap": 0.27000444835914333
+      }
+    ]
+  },
+  {
+    "customer_id": "CUST-008602",
+    "probability": 0.0029902579712335793,
+    "top_contributions": [
+      {
+        "feature": "min_max__feature_usage_score",
+        "shap": -0.4064525052890151
+      },
+      {
+        "feature": "min_max__email_open_rate_pct",
+        "shap": -0.34653205828909905
+      },
+      {
+        "feature": "activity_trend",
+        "shap": -0.2925048190557386
+      },
+      {
+        "feature": "power__cancellation_page_visits",
+        "shap": -0.23348827041426162
+      },
+      {
+        "feature": "min_max__tenure_months",
+        "shap": -0.23337875054786747
+      }
+    ]
+  },
+  {
+    "customer_id": "CUST-055489",
+    "probability": 0.0023816241231154034,
+    "top_contributions": [
+      {
+        "feature": "power__last_login_days_ago",
+        "shap": -0.6776193269460095
+      },
+      {
+        "feature": "min_max__tenure_months",
+        "shap": -0.6133712887533506
+      },
+      {
+        "feature": "min_max__email_open_rate_pct",
+        "shap": -0.3143065104010862
+      },
+      {
+        "feature": "power__payment_failures_count",
+        "shap": 0.27920345402664315
+      },
+      {
+        "feature": "min_max__csat_score",
+        "shap": -0.25690982384642763
+      }
+    ]
+  },
+  {
+    "customer_id": "CUST-079772",
+    "probability": 0.001977028138334552,
+    "top_contributions": [
+      {
+        "feature": "min_max__tenure_months",
+        "shap": -0.6767033784542644
+      },
+      {
+        "feature": "power__last_login_days_ago",
+        "shap": -0.4522915147964139
+      },
+      {
+        "feature": "min_max__email_open_rate_pct",
+        "shap": -0.37108485667996616
+      },
+      {
+        "feature": "activity_trend",
+        "shap": -0.2925048190557386
+      },
+      {
+        "feature": "power__cancellation_page_visits",
+        "shap": -0.23348827041426162
+      }
+    ]
+  }
+]

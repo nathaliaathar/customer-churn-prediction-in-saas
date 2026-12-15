@@ -1,0 +1,21 @@
+,mean_abs_shap
+min_max__tenure_months,0.48598354022669016
+power__cancellation_page_visits,0.331480369891595
+power__last_login_days_ago,0.3171844401896741
+min_max__feature_usage_score,0.2809573470907591
+min_max__email_open_rate_pct,0.23110091302918634
+power__payment_failures_count,0.20631071950344565
+min_max__csat_score,0.15518682204240666
+contract_type,0.14371788316319178
+power__unresolved_tickets,0.143261490212911
+activity_trend,0.14054294046360805
+power__complaints_filed,0.13064701929716097
+auto_renew_1,0.08289002122374071
+survey_feedback_sentiment_Neutral,0.060986474073011374
+auto_renew_0,0.057997424117896774
+min_max__nps_score,0.04565573242214047
+std__support_tickets_opened,0.04215625754438599
+subscription_tier_Basic,0.038788138811322107
+payment_method_UPI / NetBanking,0.03737329572702747
+country_India,0.036714928259951575
+promotional_opt_in_0,0.0324116699545851

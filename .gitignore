@@ -168,5 +168,10 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 .idea/
 
+# Local study logs. The decision artifacts themselves are kept.
+reports/study_log.txt
+reports/smoke/
+reports/smoke_raw.csv
+
 # VS Code
 .vscode/

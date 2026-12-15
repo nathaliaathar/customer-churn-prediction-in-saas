@@ -1,135 +1,133 @@
 {
-  "assumptions_are_hypothetical": true,
-  "split": {
-    "train": 52500,
-    "validation": 17500,
-    "test": 30000,
-    "random_state": 42,
-    "test_fraction": 0.3,
-    "validation_fraction_of_trainval": 0.25
+  "load": {
+    "rows_read": 100000,
+    "rows_kept": 100000
   },
-  "selected_model": "hist_gradient_boosting",
-  "selection_metric": "cv_average_precision_mean",
-  "average_precision_winner": "hist_gradient_boosting",
-  "precision_at_10_winner": "hist_gradient_boosting",
-  "same_winner_on_average_precision_and_top_10": true,
+  "revenue_identity_max_gap": 9.094947017729282e-13,
+  "exclusions": {
+    "customer_id": "Identifier. It does not describe behavior.",
+    "total_revenue": "Equals tenure_months times monthly_charges on every row that passes the check.",
+    "signup_date": "There is no prediction date, so signup_date cannot be turned into a lag. Tenure is the duration."
+  },
+  "feature_set": "base",
+  "feature_reason": "Dropping cancellation_page_visits costs more than the fold noise, so it stays. The file still does not say whether the visit happened before the cancellation decision. The engineered columns do not clear one fold standard deviation, so they stay out.",
+  "engineered_candidates": [
+    "nps_missing",
+    "support_friction"
+  ],
+  "suspicious_features": [
+    "cancellation_page_visits"
+  ],
+  "selected_model": "logistic",
+  "selection_reason": "A more complex model has the higher point estimate, but the lead is inside its fold standard deviation. Logistic regression is selected.",
+  "search": {
+    "searched": true,
+    "kept": "baseline",
+    "best_score": 0.11035730617865043,
+    "best_params": {
+      "classifier__C": 0.1
+    },
+    "reason": "The search lead does not clear one fold standard deviation of the baseline."
+  },
+  "fit_seconds": null,
+  "validation_score_seconds": null,
   "calibration_method": "sigmoid",
-  "brier_uncalibrated_validation": 0.029644912946838804,
-  "brier_calibrated_validation": 0.029536479279515256,
-  "brier_by_method_validation": {
-    "sigmoid": 0.029536479279515256,
-    "isotonic": 0.02958817167230393
+  "calibration_validation": {
+    "sigmoid": {
+      "brier": 0.02980814475507684,
+      "log_loss": 0.1278926508450082
+    },
+    "isotonic": {
+      "brier": 0.02984336789110813,
+      "log_loss": 0.12801081296653388
+    }
   },
-  "brier_calibrated_test": 0.029756138113738454,
-  "average_precision_selected_cv": 0.11836875036669978,
-  "average_precision_calibrated_validation": 0.1271398220624919,
-  "average_precision_calibrated_test": 0.11412438460207856,
-  "prevalence_validation": 0.032,
-  "prevalence_test": 0.032,
-  "assumptions": {
-    "cost_per_offer": 20.0,
-    "contribution_margin": 500.0,
+  "uncalibrated_validation_brier": 0.02981738668776117,
+  "validation_average_precision": 0.11030101170555623,
+  "validation_roc_auc": 0.7503998355540563,
+  "validation_bootstrap_average_precision": {
+    "mean": 0.11321242583472407,
+    "low": 0.09543727412745255,
+    "high": 0.13189149136510037,
+    "draws": 300
+  },
+  "policy": {
+    "offer_cost": 20.0,
+    "contribution_rate": 0.7,
     "incremental_retention_rate": 0.4,
     "max_budget": 200000.0,
-    "max_capacity_fraction": 0.5
+    "max_capacity_fraction": 0.5,
+    "constant_margin": 500.0,
+    "rank_by": "expected_value",
+    "cutoff": 0.0,
+    "validation_customers": 172,
+    "validation_expected_profit": 2245.30627584007,
+    "probability_rank_profit": 586.5697515637722,
+    "value_rank_profit": 2245.30627584007
   },
-  "recommended_on_validation": {
-    "customers": 709,
-    "expected_churners": 113.60557234072985,
-    "expected_retained": 45.44222893629194,
-    "contribution": 22721.11446814597,
-    "cost": 14180.0,
-    "profit": 8541.11446814597,
-    "roi": 0.602335293945414,
-    "score_cutoff": 0.1001021438317001,
-    "fraction": 0.04051428571428571
+  "constant_margin_scenario": {
+    "customers": 821,
+    "expected_churners": 121.78740245998031,
+    "expected_retained": 48.71496098399213,
+    "contribution": 24357.480491996062,
+    "cost": 16420.0,
+    "profit": 7937.4804919960625,
+    "roi": 0.4834031968328905,
+    "score_cutoff": 0.10005577543211193,
+    "fraction": 0.046914285714285714
   },
-  "validation_at_policy": {
-    "customers": 709,
-    "expected_churners": 113.60557234072985,
-    "expected_retained": 45.44222893629194,
-    "contribution": 22721.11446814597,
-    "cost": 14180.0,
-    "profit": 8541.11446814597,
-    "roi": 0.602335293945414,
-    "fraction": 0.04051428571428571,
-    "true_positives": 120,
-    "false_positives": 589,
-    "false_negatives": 440,
-    "precision_at_k": 0.1692524682651622,
-    "recall_at_k": 0.21428571428571427,
-    "lift_at_k": 5.289139633286318,
-    "f1": 0.18912529550827423
+  "validation_policy_profit": 2245.3062758400706,
+  "test_average_precision": 0.1049045259867801,
+  "test_roc_auc": 0.7380883049242425,
+  "test_brier": 0.029922203210730337,
+  "test_log_loss": 0.1293282990076136,
+  "test_bootstrap_average_precision": {
+    "mean": 0.10586185562425308,
+    "low": 0.09040701092629316,
+    "high": 0.12425845057989675,
+    "draws": 300
   },
-  "f1_preferred_fraction_on_validation": 0.05,
-  "test_at_validation_policy": {
-    "customers": 1215,
-    "expected_churners": 190.19119605347038,
-    "expected_retained": 76.07647842138816,
-    "contribution": 38038.23921069408,
-    "cost": 24300.0,
-    "profit": 13738.239210694082,
-    "roi": 0.565359638300168,
-    "fraction": 0.04051428571428571,
-    "true_positives": 187,
-    "false_positives": 1028,
-    "false_negatives": 773,
-    "precision_at_k": 0.15390946502057612,
-    "recall_at_k": 0.19479166666666667,
-    "lift_at_k": 4.809670781893003,
-    "f1": 0.17195402298850573
-  },
+  "test_policy_customers": 267,
+  "test_policy_expected_profit": 3196.1854304170056,
+  "test_policy_observed_churners": 30,
   "experiment": {
-    "hypothesis": "A one-month-free offer lowers churn versus no offer in the targeted score band.",
-    "primary_kpi": "Churn rate during the outcome window.",
-    "secondary_kpis": [
-      "Incremental profit per targeted customer",
-      "Offer redemption",
-      "Complaints after the offer"
-    ],
-    "control_rate_observed_in_targeted_band": 0.1692524682651622,
-    "planned_absolute_drop": 0.02,
-    "alpha": 0.05,
-    "power": 0.8,
-    "customers_per_arm": 5251,
-    "customers_per_arm_if_save_rate_were_40_percent": 398,
-    "randomization": "50/50 inside the targeted band, stratified by score decile.",
-    "outcome_window": "A future window, such as 60 days. This dataset is a snapshot and does not contain that window.",
-    "not_estimated_here": "No treatment was randomized, so no uplift or incremental save rate is reported."
+    "control_rate_in_validation_target": 0.18604651162790697,
+    "absolute_drop": 0.02,
+    "per_arm": 5689,
+    "validation_targeted_customers": 172,
+    "completed": false
   },
-  "models": [
-    {
-      "model": "hist_gradient_boosting",
-      "cv_average_precision_mean": 0.1183687504,
-      "cv_average_precision_std": 0.013302106,
-      "validation_average_precision": 0.1214957067,
-      "validation_precision_at_10": 0.1182857143,
-      "validation_recall_at_10": 0.3696428571,
-      "validation_lift_at_10": 3.6964285714,
-      "validation_f1_at_10": 0.1792207792,
-      "validation_brier": 0.0296449129
-    },
-    {
-      "model": "logistic_unweighted",
-      "cv_average_precision_mean": 0.11351725,
-      "cv_average_precision_std": 0.0089882645,
-      "validation_average_precision": 0.1126814083,
-      "validation_precision_at_10": 0.1137142857,
-      "validation_recall_at_10": 0.3553571429,
-      "validation_lift_at_10": 3.5535714286,
-      "validation_f1_at_10": 0.1722943723,
-      "validation_brier": 0.0297918977
-    },
-    {
-      "model": "logistic_class_weight",
-      "cv_average_precision_mean": 0.1105116253,
-      "cv_average_precision_std": 0.0059923979,
-      "validation_average_precision": 0.110589228,
-      "validation_precision_at_10": 0.1148571429,
-      "validation_recall_at_10": 0.3589285714,
-      "validation_lift_at_10": 3.5892857143,
-      "validation_f1_at_10": 0.174025974,
-      "validation_brier": 0.2003037232
-    }
+  "monitoring": {
+    "label": "simulated",
+    "feature": "last_login_days_ago",
+    "shift": "added 30 days on a copy of the training column",
+    "psi": 12.418591475291432,
+    "note": "This is not observed production drift."
+  },
+  "nested": {
+    "outer_average_precision": [
+      0.10749908076701792,
+      0.09865040095927607,
+      0.11630364111517714
+    ],
+    "selected_inside_folds": [
+      "logistic",
+      "hist_gradient_boosting",
+      "logistic"
+    ],
+    "shortlist": [
+      "logistic",
+      "logistic_class_weight",
+      "hist_gradient_boosting"
+    ],
+    "note": "Inner folds use the same simplicity rule as the flat comparison. This is a stability check of that shortlist, not a search over every model."
+  },
+  "limitations": [
+    "No churn date, so the split is random and stratified. It is not temporal validation.",
+    "This test split was already inspected in earlier iterations. It is not an external cohort.",
+    "The 40 percent retention rate, 70 percent contribution share, $20 offer cost, and $500 flat margin are assumptions.",
+    "SHAP describes the uncalibrated ranker. It is not a causal effect.",
+    "The simulated PSI is not production monitoring.",
+    "Nothing was deployed to Vertex AI."
   ]
 }
