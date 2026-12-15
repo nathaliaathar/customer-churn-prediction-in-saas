@@ -1,83 +1,124 @@
-![Customer Churn Prediction in SaaS](app/assets/banner.jpg)
+**Customer Churn Prediction**
 
 ![100,000 customers](https://img.shields.io/badge/customers-100%2C000-6D28D9)
 ![3.2% leave](https://img.shields.io/badge/customers_who_leave-3.2%25-6D28D9)
-![Logistic regression](https://img.shields.io/badge/chosen_model-logistic_regression-4C1D95)
-[![Open the app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://customer-churn-prediction-in-saas.streamlit.app/)
+![Email discount](https://img.shields.io/badge/top_5%25_discount-5.8%25-4C1D95)
 
-A subscription company loses a customer every time someone cancels. Winning a new customer costs more than keeping one, but a success team cannot call everyone. This project ranks the customers most likely to leave, explains why, and turns that list into a weekly plan.
+A subscription company cannot treat every customer as a leaver, and it cannot afford to notice a cancellation only after the revenue is gone. **3,200 of 100,000 customers leave (3.2%).** A model that calls nobody is right on 96.8% of rows and saves no one. The project ranks who is likely to leave, then prices a discount email for the people that rank puts on the list.
 
-The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadinathr/subscription-churn-prediction-dataset): 100,000 customers, one row each, with how they use the product, how they pay, and how they feel about the service. About **3 in 100 cancel**.
+The data is a [public subscription snapshot](https://www.kaggle.com/datasets/aadinathr/subscription-churn-prediction-dataset): one row per customer, no offer flag, and no date when a customer left. `total_revenue` is exactly `tenure_months × monthly_charges` on every row. Annual value in this README is twelve times the current monthly price. It is a year of the bill, not a contract the customer signed. About 65% of each plan is month-to-month.
 
-![Confusion matrix of the final model](reports/images/confusion_matrix.png)
+## What the exploration found
 
-Scored on a test set of 20,000 customers it never saw, the final model catches **65%** of the customers who leave (415 of 640). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
+Basic and Standard hold the most leavers: **1,226** and **1,131**. That is volume. Basic is 39,931 customers (40% of the base) and has the lowest leave rate of the four plans.
 
-## The decision a recruiter should look for
+| Plan | Customers | Leavers | Leave rate | Monthly price | One year | Annual value lost by leavers |
+|---|---:|---:|---:|---:|---:|---:|
+| Basic | 39,931 | 1,226 | 3.07% | 9.99 | 119.88 | 139,953 |
+| Standard | 35,085 | 1,131 | 3.22% | 19.99 | 239.88 | 257,504 |
+| Premium | 19,936 | 654 | 3.28% | 34.99 | 419.88 | 260,574 |
+| Enterprise | 5,048 | 189 | 3.74% | 99.99 | 1,199.88 | 214,297 |
 
-Accuracy is the wrong score here. A model that never flags anyone is 97% accurate and still useless, because it finds none of the customers who leave.
+One Enterprise leaver removes the same annual value as ten Basic leavers. Across everyone who already left, Premium is the largest hole (260,574, 30% of lost annual value) and Basic is the smallest (16%), even though Basic has the most exits. The whole book, priced as a year of each current bill, is about **26.3 million**.
 
-So the project tries several models and keeps the one that does two jobs at once:
+A chi-square test compares each category's leaver count with the count that category would have from its share of customers. Four categories clear 0.05:
 
-1. It puts the customers who really leave near the top of the list.
-2. A manager can read why a customer is on that list, and what to do about it.
+| Category | Chi-square | p-value | What the rates show |
+|---|---:|---:|---|
+| `activity_trend` | 153.7 | < 0.001 | Declining leaves at 4.3%. Stable and Increasing leave at 2.7%. |
+| `contract_type` | 75.1 | < 0.001 | Quarterly 3.8%, Monthly 3.4%, Annual 2.4%. Monthly still has 2,230 of the 3,200 exits because 65,101 customers are on that contract. |
+| `survey_feedback_sentiment` | 49.1 | < 0.001 | The sentiment mix of leavers does not match each level's share of the base. |
+| `payment_method` | 11.2 | 0.024 | A smaller gap than the three above. |
 
-| Model | What it is | Finds the customers who leave | Can a manager read it? |
-|---|---|---|---|
-| Random guess | Flags people at the real 3.2% rate | The floor. Score about 0.03 | No |
-| **Logistic regression** | One weight per customer habit | **Best. Score about 0.11, roughly 3 times a random guess** | **Yes. Each habit pushes the risk up or down** |
-| LightGBM | A more complex tree model | Close, about 0.10 | No. It does not say which habit mattered |
-| Decision tree, XGBoost, and other standard classifiers | Tried in the same comparison | None beat logistic regression on the ranking | No |
+`subscription_tier` does not clear the line (chi-square 7.2, p = 0.065). Device, country, and gender do not either. Plan is dropped before modeling, together with gender, country, device, signup date, and total revenue. Total revenue repeats tenure times price, so keeping it would hand the model the same fact twice.
 
-The score in that table is average precision: it only cares about the rare customers who leave, and about whether they rank above everyone else. A random list scores about 0.03. Logistic regression scores about 0.11. LightGBM was close, and both catch about 2 in 3 churners, so the extra complexity did not buy a better list. Logistic regression won the comparison and stayed explainable, which is why the action plan and the dashboard are built on it.
+`nps_score` is the only column with missing values. The median fill sits inside the training pipeline. No row is dropped.
 
-The 20% test was cut off before any choice. The scaler groups, the model comparison, and the grid search use the other 80% only. On the untouched 20%, the model scores **0.103** (random: 0.032), and the riskiest 1 in 5 customers hold **50%** of those who leave.
+## How the model was built
 
-Because only 3 in 100 customers leave, the chosen model is trained on a balanced sample, with the same number of people who leave and people who stay. That stops it from ignoring the cancellations. The probability shown in the app is then corrected back to the real 3.2% rate. The raw model number is still available, under "Model details".
+The question for the model is the order of the list. Average precision scores that order with no cutoff. A shuffled list scores the 3.2% leave rate, so **0.032** is the floor. Accuracy, precision, recall, and F1 are reported at a cutoff. They do not choose the model.
 
-The corrected probabilities hold up. Scored on customers the model did not train on, a group shown about 2% churns at about 2%, and the riskiest group, shown 10.0%, churns at 11.2%.
+**Split.** 30% is locked first (`test_size=0.3`, `random_state=42`, stratified on `churn`): **30,000** test customers, **960** leavers. The other **70,000** are the training rows. Five stratified folds on those 70,000 score every candidate. The test rows are scored after the choice.
 
-![Calibration curve](reports/images/calibration_curve.png)
+**Preprocessing, fit on training rows only, inside the pipeline.**
 
-## What the data says to do
+- Nominal and binary columns (`payment_method`, `survey_feedback_sentiment`, `has_downloaded_content`, `auto_renew`, `survey_completed`, `promotional_opt_in`) go through one-hot encoding with the first level dropped.
+- `contract_type` is ordered Monthly, Quarterly, Annual. `activity_trend` is ordered Declining, Stable, Increasing.
+- Numeric columns are grouped from training skew and kurtosis. A long tail goes to a power transform. A flat, short-tailed column goes to min-max scaling, with a median imputer in front of it. The remaining numeric columns go to a standard scaler.
 
-The violet bar in each chart is the group most likely to leave. The dashed line is the 3.2% average.
+**Candidates, five-fold average precision.** Class weight on the logistic model and the tree is `balanced`. LightGBM uses a sample weight of stayers over leavers, about 30 to 1. The precision and recall in this table are the 0.5 reading. Average precision does not use that cut.
 
-![Where churn comes from](reports/images/where-churn-comes-from.png)
+| Model | Average precision | Precision | Recall |
+|---|---:|---:|---:|
+| **Logistic regression, class weight** | **0.115** | 6.7% | 68.3% |
+| LightGBM | 0.107 | 33.6% | 0.9% |
+| XGBoost | 0.069 | 8.5% | 21.3% |
+| K-nearest neighbors | 0.036 | 22.9% | 0.1% |
+| Decision tree, class weight | 0.033 | 5.5% | 5.6% |
+| Stratified dummy | 0.032 | 3.2% | 3.0% |
 
-- Customers who have not logged in for a month leave **3.6 times** more often than customers who logged in this week. Reach them before they go quiet.
-- Customers in their first 6 months leave **3.3 times** more often than customers who have stayed more than 3 years. The first months are where onboarding pays off.
-- Three or more visits to the cancellation page mean a **13.4%** chance of leaving, against **2.6%** for customers who never opened it. That page should offer a pause, a cheaper plan, or a call.
-- Working the list from the top is the point of the model. Contacting the riskiest **1 in 5** customers reaches **53%** of everyone who leaves in the training ranking, and **50%** in the untouched test. Contacting people at random would reach 20%.
+The logistic rank is about 3.6 times the dummy. Oversampling, undersampling, SMOTE, and SMOTE-Tomek were paired with logistic regression and did not beat class weight (best sampler average precision 0.114).
 
-The same model gives almost no weight to age, gender, or device. Those are not campaign ideas.
+**The only tuned setting is `C`.** The grid is 0.01, 0.1, 1, and 10. Average precision refits the winner. **`C = 1`.** On the folds, read at a score of 0.3, that model has precision **4.5%** and recall **90.8%**. Average precision stays **0.115**. Moving the cutoff changes who is flagged. It does not change the order.
 
-## A tool the team can open
+**What the coefficients say.** The largest weights that push the score down, toward staying, are product use (−1.99), tenure (−1.84), and email open rate (−1.58). The largest weights that push the score up are a completed survey (+1.11), a survey with no written response (+1.09), days since the last login (+0.37), and cancellation-page visits (+0.34). These are weights on scaled columns, not "one more month multiplies the odds by 1.84."
 
-The notebooks choose the model. The dashboard is what a customer success manager would use on Monday morning, in the spirit of tools like Gainsight and ChurnZero.
+**The test reading at 0.3.** The score flags **19,120** of 30,000 customers and catches **871 of 960** leavers (recall 90.7%, precision 4.6%). The 89 missed leavers look like long-tenure, high-use customers, which is the pattern the negative coefficients learned. A confusion matrix on the training rows at the default 0.5 cut marks about **0.69** of actual leavers. That 0.69 is a share of people who already left and were pointed at. It is not the share of leavers a discount would keep.
 
-- **Accounts at risk.** The team sets how many accounts it can contact this week. The app marks that many as high risk, shows the monthly revenue on the list, and suggests one action per account.
-- **Customer 360.** One customer: the chance they leave, the habits that raise or lower that chance, a playbook, and a what-if test. Turning on auto-renew, or bringing a quiet customer back, updates the probability on the spot. That shows how the score reacts, not the proven effect of the action, so an action should be tested on a small group first.
+Class-weight scores are a rank. They are not probabilities. A constant 3.2% forecast has a Brier score near 0.031. These scores must not be dropped into a discount formula as if they were chances.
 
-**[Open the live app](https://customer-churn-prediction-in-saas.streamlit.app/)**, no install needed. To run it locally:
+## What the rank implies for a discount email
 
-```bash
-pip install -r requirements.txt
-streamlit run app/app.py
-```
+The email list is the top **5%** of the test scores: **1,500** of 30,000 customers. Ties in the score put the more expensive plan first. The last person on this list still scores **0.77**.
 
-![Accounts at risk](reports/images/dashboard_accounts_at_risk.png)
+A send is priced at **0.01**. That is above raw delivery (a bulk sender is a fraction of a cent per message) and still in the range of a loaded email. The **1,200** budget is a monthly tool for a list of about 100,000 people: published monthly prices checked in late 2026 were about 800 for Mailchimp Standard and about 1,380 for Klaviyo Email at that list size. Those prices move. At one cent, 1,200 would buy 120,000 sends, so the budget does not shorten this wave. The money spent on these 1,500 emails is **15**.
 
-![Customer 360](reports/images/dashboard_customer_360.png)
+Of those 1,500, **201** left. The observed leave rate on the list is **13.4%**. The discount uses that rate, not the raw score:
+
+`discount = leave rate × save rate / (1 − leave rate × (1 − save rate))`
+
+The save rate is an assumption: **40%** of the people who would have left stay because of the discount. Nothing in the file measures that. With a 13.4% leave rate the formula gives **5.83%** off the next year of the bill (about 5.8%).
+
+| Plan | Emails | True leavers | Discount for one year | Revenue if they leave as observed | Revenue if every email stays at the discount | Send cost | Times the send cost comes back | Profit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Enterprise | 79 | 17 | 69.94 | 71,033 | 85,310 | 0.79 | 18,073 | 14,277 |
+| Premium | 324 | 34 | 24.47 | 116,431 | 122,258 | 3.24 | 1,798 | 5,824 |
+| Standard | 580 | 77 | 13.98 | 114,108 | 124,060 | 5.80 | 1,716 | 9,946 |
+| Basic | 517 | 73 | 6.99 | 50,671 | 55,676 | 5.17 | 969 | 5,000 |
+| **Total** | **1,500** | **201** |  | **352,242** | **387,304** | **15** | **2,337** | **35,047** |
+
+Revenue if they leave as observed is the full price of the people on the list who stayed, and zero from the 201 who left. Revenue if every email stays is the discounted price of all 1,500. The gap is about **35,062**. Profit subtracts the 15 of send cost. That postage comes back thousands of times because a cent is not the real offer. The discount already given up inside the two revenue columns is the cost that matters.
+
+That second revenue column assumes every recipient stays. The 40% save rate is used only to set the 5.83% discount. If only 40% of the 201 leavers stayed, profit on this list is about **1,691**. The same rule on the next 1,500 names, the slice from 5% to 10%, is still negative, which is why the wave stops at 5%. The 0.69 on the training matrix does not justify the 40%.
+
+## A second planning file
+
+`notebooks/src/offer_policy.py` answers a different question with a different model. It keeps the same 30% test locked, splits the 70% into 52,500 train and 17,500 validation, and compares a histogram gradient boosting tree with two logistic models. The tree wins average precision (0.118 on the folds) and is then sigmoid-calibrated. Under a hypothetical 20 cost, a 500 margin, and a 40% save rate, validation profit is positive for about the top 4% of scores (709 people, about 8,500 of expected profit) and negative from the top 15% onward. Those dollars are not the email campaign above, and the class-weight logistic pages are not that tree.
 
 ## Where to read the work
 
 | File | What it shows |
 |---|---|
-| `notebooks/Statistics-EDA.ipynb` | Who the customers are, and which habits differ between people who leave and people who stay |
-| `notebooks/Model-normal.ipynb` | The same models trained on the data as it is, with 3% cancellations |
-| `notebooks/Model-rus.ipynb` | The comparison above, the reason logistic regression was kept, and the action plan |
-| `models/logistic_regression_rus.joblib` | The saved model behind the dashboard |
-| `references/01_data_dictionary.md` | Every column, in plain language |
+| `notebooks/01-na-eda.ipynb` | Data checks, plan volume versus leave rate, and the category tests |
+| `notebooks/01-na-model.ipynb` | The model comparison, the `C = 1` logistic, and the discount email table |
+| `notebooks/01-na-final-insights.ipynb` | Who the logistic list catches and who it misses |
+| `notebooks/src/offer_policy.py` | The separate calibrated-tree policy |
+| `app/streamlit_app.py` | The executive brief: the book, the rank, who is missed, the discount email, then the separate tree-policy tool |
+| `reports/decision/` | Scores and tables for the tree policy |
 
-The notebooks also compare LightGBM and XGBoost, so install `pip install -r requirements-notebooks.txt` before running them. Open the notebooks from the `notebooks/` folder. Paths live in `notebooks/src/config.py`.
+## Reproduce
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH=notebooks python -m src.offer_policy
+python -m unittest tests/test_offer_policy.py
+streamlit run app/streamlit_app.py
+```
+
+The email table is the last code cell of `notebooks/01-na-model.ipynb`. It needs the grid search in that notebook to have been run. `LIST_SHARE` is 0.05, `EMAIL_COST` is 0.01, `BUDGET` is 1,200, and `SAVE_RATE` is 0.40. The 1,200 is a monthly email tool. This wave spends 15.
+
+## Limits
+
+The 40% save rate is an input. The snapshot has no offer, so it cannot confirm the rate or the 35,047. The "everyone stays" column is a ceiling on this list, not a forecast. Under the 40% rule this list is about **1,691**. Class-weight scores rank the list. The 13.4% leave rate used in the discount is the historical share of true leavers on that list. The one-cent send cost and the 1,200 tool budget are planning prices, not an invoice. Plan was not a significant category, and the campaign still splits dollars by plan because the price differs. The right next measurement is a randomized discount, on these 1,500 people, with a future window the file does not have.

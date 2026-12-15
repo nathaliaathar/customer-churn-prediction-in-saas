@@ -9,7 +9,7 @@ Source file: `data/subscription_churn_dataset.csv`. 100,000 rows, one per custom
 | `age` | Customer age in years, 18 to 70 | Numeric |
 | `gender` | `Female`, `Male`, `Non-Binary`, `Prefer Not to Say` | Categorical |
 | `country` | `Australia`, `Canada`, `Germany`, `India`, `United Kingdom`, `United States` | Categorical |
-| `tenure_months` | Months on the plan, from 1 to 60. Not calculated from the signup date. | Numeric |
+| `tenure_months` | Months since the customer subscribed, 1 to 60 | Numeric |
 | `contract_type` | `Monthly`, `Quarterly`, `Annual` | Categorical |
 | `logins_per_month` | Average number of logins per month, 5 to 45 | Numeric |
 | `last_login_days_ago` | Days since the last login, 0 to 116 | Numeric |

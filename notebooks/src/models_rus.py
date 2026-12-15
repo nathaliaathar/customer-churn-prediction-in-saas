@@ -3,18 +3,14 @@ import pandas as pd
 from sklearn.model_selection import cross_validate, GridSearchCV
 
 from imblearn.pipeline import Pipeline
-from imblearn.under_sampling import RandomUnderSampler
-
-
-RANDOM_STATE = 42
 
 #1
-def build_classification_pipeline(classifier, preprocessor=None, undersample=True):
+def build_classification_pipeline(classifier, preprocessor=None, sampler=None):
     steps = []
     if preprocessor is not None:
         steps.append(("preprocessor", preprocessor))
-    if undersample:
-        steps.append(("sampler", RandomUnderSampler(random_state=RANDOM_STATE)))
+    if sampler is not None:
+        steps.append(("sampler", sampler))
     steps.append(("classifier", classifier))
     return Pipeline(steps)
 
@@ -25,13 +21,13 @@ def train_and_validate_classification_model(
     cv,
     classifier,
     preprocessor=None,
-    undersample=True,
+    sampler=None,
 ):
 
     model = build_classification_pipeline(
         classifier,
         preprocessor,
-        undersample=undersample,
+        sampler=sampler,
     )
 
     scores = cross_validate(
@@ -58,10 +54,11 @@ def grid_search_cv_classifier(
     param_grid,
     cv,
     preprocessor=None,
+    sampler=None,
     return_train_score=False,
     refit_metric="roc_auc",
 ):
-    model = build_classification_pipeline(classifier, preprocessor)
+    model = build_classification_pipeline(classifier, preprocessor, sampler=sampler)
 
     grid_search = GridSearchCV(
         model,

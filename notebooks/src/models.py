@@ -2,23 +2,35 @@ import pandas as pd
 
 from sklearn.model_selection import cross_validate, GridSearchCV
 
-from sklearn.pipeline import Pipeline
+from imblearn.pipeline import Pipeline
+from imblearn.under_sampling import RandomUnderSampler
 
 
 RANDOM_STATE = 42
 
-
+#1
 def build_classification_pipeline(classifier, preprocessor=None):
     if preprocessor is not None:
-        pipeline = Pipeline([("preprocessor", preprocessor), ("classifier", classifier)])
+        pipeline = Pipeline(
+            [
+                ("preprocessor", preprocessor),
+                ("sampler", RandomUnderSampler(random_state=RANDOM_STATE)),
+                ("classifier", classifier),
+            ]
+        )
     else:
-        pipeline = Pipeline([("classifier", classifier)])
+        pipeline = Pipeline(
+            [
+                ("sampler", RandomUnderSampler(random_state=RANDOM_STATE)),
+                ("classifier", classifier),
+            ]
+        )
 
     model = pipeline
 
     return model
 
-
+#2
 def train_and_validate_classification_model(
     X,
     y,
@@ -50,7 +62,7 @@ def train_and_validate_classification_model(
 
     return scores
 
-
+#3
 def grid_search_cv_classifier(
     classifier,
     param_grid,
@@ -82,7 +94,7 @@ def grid_search_cv_classifier(
 
     return grid_search
 
-
+#4
 def organize_results(results):
 
     for key, value in results.items():

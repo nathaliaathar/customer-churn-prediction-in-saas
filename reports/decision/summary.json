@@ -1,0 +1,135 @@
+{
+  "assumptions_are_hypothetical": true,
+  "split": {
+    "train": 52500,
+    "validation": 17500,
+    "test": 30000,
+    "random_state": 42,
+    "test_fraction": 0.3,
+    "validation_fraction_of_trainval": 0.25
+  },
+  "selected_model": "hist_gradient_boosting",
+  "selection_metric": "cv_average_precision_mean",
+  "average_precision_winner": "hist_gradient_boosting",
+  "precision_at_10_winner": "hist_gradient_boosting",
+  "same_winner_on_average_precision_and_top_10": true,
+  "calibration_method": "sigmoid",
+  "brier_uncalibrated_validation": 0.029644912946838804,
+  "brier_calibrated_validation": 0.029536479279515256,
+  "brier_by_method_validation": {
+    "sigmoid": 0.029536479279515256,
+    "isotonic": 0.02958817167230393
+  },
+  "brier_calibrated_test": 0.029756138113738454,
+  "average_precision_selected_cv": 0.11836875036669978,
+  "average_precision_calibrated_validation": 0.1271398220624919,
+  "average_precision_calibrated_test": 0.11412438460207856,
+  "prevalence_validation": 0.032,
+  "prevalence_test": 0.032,
+  "assumptions": {
+    "cost_per_offer": 20.0,
+    "contribution_margin": 500.0,
+    "incremental_retention_rate": 0.4,
+    "max_budget": 200000.0,
+    "max_capacity_fraction": 0.5
+  },
+  "recommended_on_validation": {
+    "customers": 709,
+    "expected_churners": 113.60557234072985,
+    "expected_retained": 45.44222893629194,
+    "contribution": 22721.11446814597,
+    "cost": 14180.0,
+    "profit": 8541.11446814597,
+    "roi": 0.602335293945414,
+    "score_cutoff": 0.1001021438317001,
+    "fraction": 0.04051428571428571
+  },
+  "validation_at_policy": {
+    "customers": 709,
+    "expected_churners": 113.60557234072985,
+    "expected_retained": 45.44222893629194,
+    "contribution": 22721.11446814597,
+    "cost": 14180.0,
+    "profit": 8541.11446814597,
+    "roi": 0.602335293945414,
+    "fraction": 0.04051428571428571,
+    "true_positives": 120,
+    "false_positives": 589,
+    "false_negatives": 440,
+    "precision_at_k": 0.1692524682651622,
+    "recall_at_k": 0.21428571428571427,
+    "lift_at_k": 5.289139633286318,
+    "f1": 0.18912529550827423
+  },
+  "f1_preferred_fraction_on_validation": 0.05,
+  "test_at_validation_policy": {
+    "customers": 1215,
+    "expected_churners": 190.19119605347038,
+    "expected_retained": 76.07647842138816,
+    "contribution": 38038.23921069408,
+    "cost": 24300.0,
+    "profit": 13738.239210694082,
+    "roi": 0.565359638300168,
+    "fraction": 0.04051428571428571,
+    "true_positives": 187,
+    "false_positives": 1028,
+    "false_negatives": 773,
+    "precision_at_k": 0.15390946502057612,
+    "recall_at_k": 0.19479166666666667,
+    "lift_at_k": 4.809670781893003,
+    "f1": 0.17195402298850573
+  },
+  "experiment": {
+    "hypothesis": "A one-month-free offer lowers churn versus no offer in the targeted score band.",
+    "primary_kpi": "Churn rate during the outcome window.",
+    "secondary_kpis": [
+      "Incremental profit per targeted customer",
+      "Offer redemption",
+      "Complaints after the offer"
+    ],
+    "control_rate_observed_in_targeted_band": 0.1692524682651622,
+    "planned_absolute_drop": 0.02,
+    "alpha": 0.05,
+    "power": 0.8,
+    "customers_per_arm": 5251,
+    "customers_per_arm_if_save_rate_were_40_percent": 398,
+    "randomization": "50/50 inside the targeted band, stratified by score decile.",
+    "outcome_window": "A future window, such as 60 days. This dataset is a snapshot and does not contain that window.",
+    "not_estimated_here": "No treatment was randomized, so no uplift or incremental save rate is reported."
+  },
+  "models": [
+    {
+      "model": "hist_gradient_boosting",
+      "cv_average_precision_mean": 0.1183687504,
+      "cv_average_precision_std": 0.013302106,
+      "validation_average_precision": 0.1214957067,
+      "validation_precision_at_10": 0.1182857143,
+      "validation_recall_at_10": 0.3696428571,
+      "validation_lift_at_10": 3.6964285714,
+      "validation_f1_at_10": 0.1792207792,
+      "validation_brier": 0.0296449129
+    },
+    {
+      "model": "logistic_unweighted",
+      "cv_average_precision_mean": 0.11351725,
+      "cv_average_precision_std": 0.0089882645,
+      "validation_average_precision": 0.1126814083,
+      "validation_precision_at_10": 0.1137142857,
+      "validation_recall_at_10": 0.3553571429,
+      "validation_lift_at_10": 3.5535714286,
+      "validation_f1_at_10": 0.1722943723,
+      "validation_brier": 0.0297918977
+    },
+    {
+      "model": "logistic_class_weight",
+      "cv_average_precision_mean": 0.1105116253,
+      "cv_average_precision_std": 0.0059923979,
+      "validation_average_precision": 0.110589228,
+      "validation_precision_at_10": 0.1148571429,
+      "validation_recall_at_10": 0.3589285714,
+      "validation_lift_at_10": 3.5892857143,
+      "validation_f1_at_10": 0.174025974,
+      "validation_brier": 0.2003037232
+    }
+  ]
+}
