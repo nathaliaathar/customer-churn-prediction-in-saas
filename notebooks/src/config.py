@@ -11,7 +11,6 @@ TREATED_DATA = DATA_DIR / "treated_data.parquet"
 
 # set the path to your project's model files below
 MODELS_DIR = PROJECT_DIR / "models"
-FINAL_MODEL = MODELS_DIR / "logistic_regression_rus.joblib"
 
 # add any other paths you need below
 REFERENCES_DIR = PROJECT_DIR / "references"
