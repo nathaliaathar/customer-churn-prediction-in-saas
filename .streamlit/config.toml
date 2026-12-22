@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#3559d8"
+backgroundColor = "#f4f6fa"
+secondaryBackgroundColor = "#f7f8fb"
+textColor = "#19243b"
+borderColor = "#e5eaf1"
+baseRadius = "7px"
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#111c31"
+textColor = "#b5c1d5"
+secondaryBackgroundColor = "#26334b"
+borderColor = "#ffffff16"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
