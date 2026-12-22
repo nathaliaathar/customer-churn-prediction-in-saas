@@ -247,6 +247,10 @@ docker run -p 8501:8501 revenueiq
 3. Under **Advanced settings**, select Python `3.12`. No secrets or environment variables are needed.
 4. Deploy. Streamlit Cloud installs the lean runtime `requirements.txt` (no training, test, or LLM packages).
 
+### Static Product Showcase (GitHub Pages)
+
+`docs/` contains a static, dependency-free showcase page built from validated project results (`scripts/build_showcase_data.py`). Publish it via **Settings → Pages → Deploy from a branch → `main` / `docs`**. See [`docs/README.md`](docs/README.md).
+
 ### Optional LLM Adapter (not required)
 
 The `notebooks/src/copilot/optional_llm.py` adapter is kept separately for experimentation with OpenAI-compatible endpoints. It is not used by the app:
