@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RevenueIQ — Revenue &amp; Retention Intelligence</title>
+  <meta name="description" content="RevenueIQ ranks retention offers by expected profit using a calibrated churn model, SHAP explanations, and a transparent financial engine. Portfolio showcase built on synthetic SaaS data.">
+  <meta property="og:title" content="RevenueIQ — Revenue & Retention Intelligence">
+  <meta property="og:description" content="Predictive retention targeting vs. revenue-only targeting on 100,000 synthetic SaaS customers.">
+  <meta property="og:image" content="assets/screens/overview.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="RevenueIQ home">
+        <span class="logo" aria-hidden="true">◈</span>
+        <span>RevenueIQ<small>Revenue Intelligence</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#targeting">Targeting</a>
+        <a href="#simulator">Financials</a>
+        <a href="#model">Model</a>
+        <a href="#walkthrough">Product</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost js-repo-link" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary js-live-link" href="#" target="_blank" rel="noopener">Live app</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio project · Revenue &amp; retention intelligence</p>
+          <h1>Spend the retention budget where <span class="grad">churn risk and revenue meet.</span></h1>
+          <p class="lead">
+            RevenueIQ is a Streamlit application that combines a calibrated churn model, SHAP explanations,
+            and a transparent financial engine to decide <strong>which customers deserve a retention offer</strong>,
+            and which offers would lose money.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg js-live-link" href="#" target="_blank" rel="noopener">Open the live app →</a>
+            <a class="btn btn-ghost btn-lg" href="#targeting">See the results</a>
+          </div>
+          <p class="microcopy">Static showcase. Interactive analysis, customer search, and the copilot run in the live Streamlit app.</p>
+        </div>
+        <figure class="hero-shot frame">
+          <div class="frame-bar"><i></i><i></i><i></i><span>RevenueIQ · Executive Overview</span></div>
+          <img src="assets/screens/overview.jpg" alt="RevenueIQ executive overview dashboard with KPIs and revenue exposure by plan" width="1440" height="1000">
+        </figure>
+      </div>
+
+      <div class="wrap kpi-strip" aria-label="Headline results">
+        <div class="kpi"><span class="kpi-label">Active customers analyzed</span><b data-bind="portfolio.active_customers" data-fmt="int">—</b><small>Synthetic SaaS snapshot</small></div>
+        <div class="kpi"><span class="kpi-label">Expected revenue at risk</span><b data-bind="portfolio.expected_revenue_at_risk" data-fmt="usdk">—</b><small>of <span data-bind="portfolio.annualized_recurring_revenue" data-fmt="usdm">—</span> annualized billing</small></div>
+        <div class="kpi accent"><span class="kpi-label">Retained revenue vs. top-500 billing</span><b data-bind="ml_vs_most_expensive.ml_lift_over_expensive_heuristic.retained_revenue_multiple_same_k" data-fmt="x">—</b><small>Same 500 contacts, model-ranked</small></div>
+        <div class="kpi"><span class="kpi-label">Negative-EV offers funded</span><b>0</b><small>Profit-gated targeting at $10K budget</small></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="disclosure" role="note">
+        <b>Disclosure.</b> All customers are <strong>synthetic</strong> (100,000-row public SaaS dataset). Dollar outcomes are
+        <strong>simulated scenario estimates</strong> under stated assumptions (<span data-bind="assumptions.intervention_effectiveness" data-fmt="pct0">—</span> assumed churn-risk reduction,
+        <span data-bind="assumptions.contribution_margin_rate" data-fmt="pct0">—</span> contribution margin, <span data-bind="assumptions.offer_cost" data-fmt="usd0">—</span> offer cost, 12-month horizon), not measured treatment effects or realized revenue.
+      </aside>
+    </div>
+
+    <!-- Problem -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <p class="eyebrow">The business problem</p>
+        <h2>Accuracy and billing size both point retention budgets in the wrong direction.</h2>
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Rare churn hides in accuracy</h3>
+            <p>Only <b data-bind="portfolio.observed_churn_rate" data-fmt="pct1">—</b> of customers churned. A model that predicts “nobody leaves” is ~97% accurate and protects $0. RevenueIQ is judged on ranking quality (PR-AUC) and calibration instead.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Big bills ≠ high risk</h3>
+            <p>The 500 highest-paying accounts churn at <b data-bind="ml_vs_most_expensive.most_expensive_no_ml.avg_churn_probability" data-fmt="pct2">—</b>, about the base rate. Sending them offers spends budget on customers who would have stayed.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Not every save is worth the cost</h3>
+            <p>Only <b data-bind="portfolio.positive_ev_customers" data-fmt="int">—</b> active customers have positive expected profit for a $20 offer. Beyond them, more spend loses money, so the engine stops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Targeting comparison -->
+    <section class="section alt" id="targeting">
+      <div class="wrap">
+        <p class="eyebrow">Predictive vs. revenue-only targeting</p>
+        <h2>Same 500 contacts. Very different outcomes.</h2>
+        <p class="section-lead">Each list contacts 500 active customers. Revenue-only targeting picks the highest monthly bills; predictive targeting ranks by expected incremental profit from the calibrated model.</p>
+
+        <div class="toggle" role="tablist" aria-label="Offer type">
+          <button role="tab" class="toggle-btn is-active" data-mode="paid" aria-selected="true">$20 paid retention offer</button>
+          <button role="tab" class="toggle-btn" data-mode="email" aria-selected="false">$0 email outreach</button>
+        </div>
+
+        <div class="versus">
+          <article class="vs-card vs-ml">
+            <header><span class="pill pill-blue">Predictive · RevenueIQ</span><h3>Profit-gated model ranking</h3></header>
+            <dl class="vs-stats" id="vs-ml"></dl>
+          </article>
+          <div class="vs-mid" aria-hidden="true">vs</div>
+          <article class="vs-card vs-base">
+            <header><span class="pill pill-red">Revenue-only · no ML</span><h3>500 most expensive customers</h3></header>
+            <dl class="vs-stats" id="vs-base"></dl>
+          </article>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><h3 id="vs-chart-title">Expected outcome, 500 customers</h3><span class="chip">Simulated · 12-month horizon</span></div>
+          <div id="vs-chart" class="chart" role="img" aria-label="Bar chart comparing predictive and revenue-only targeting"></div>
+          <p class="note" id="vs-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive financial results -->
+    <section class="section" id="simulator">
+      <div class="wrap">
+        <p class="eyebrow">Interactive financial results</p>
+        <h2>How much should we spend, and on whom?</h2>
+        <p class="section-lead">Precomputed by the project’s financial engine for every budget from $0 to $50K. Move the slider to compare three targeting strategies.</p>
+
+        <div class="sim-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Expected incremental profit by budget</h3>
+              <div class="legend" id="frontier-legend"></div>
+            </div>
+            <div id="frontier-chart" class="chart chart-tall" role="img" aria-label="Line chart of expected profit by budget for three strategies"></div>
+            <label class="slider">
+              <span>Retention budget <output id="budget-out">$10,000</output></span>
+              <input type="range" id="budget" min="0" max="0" step="1" value="0" aria-label="Retention budget">
+            </label>
+          </div>
+          <div class="sim-side">
+            <div class="readout" id="frontier-readout"></div>
+            <div class="insight" id="frontier-insight"></div>
+          </div>
+        </div>
+
+        <div class="chart-card mt">
+          <div class="chart-head">
+            <h3>Stress test: what if offers work less than assumed?</h3>
+            <label class="select">Offer cost
+              <select id="sens-cost" aria-label="Offer cost"></select>
+            </label>
+          </div>
+          <div id="sens-chart" class="chart" role="img" aria-label="Expected profit by assumed effectiveness"></div>
+          <p class="note">Profit-based strategy at a $10,000 budget. Effectiveness is the assumed relative churn-risk reduction from the offer — an assumption to validate with a randomized holdout, not a measured effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model -->
+    <section class="section alt" id="model">
+      <div class="wrap">
+        <p class="eyebrow">Model performance &amp; explainability</p>
+        <h2>A simple, calibrated model chosen on evidence.</h2>
+        <div class="metric-row">
+          <div class="metric"><b data-bind="model.test_average_precision" data-fmt="dec3">—</b><span>Test PR-AUC</span><small>vs <span data-bind="model.test_base_rate" data-fmt="dec3">—</span> random · 95% CI <span id="ap-ci">—</span></small></div>
+          <div class="metric"><b data-bind="model.test_roc_auc" data-fmt="dec3">—</b><span>Test ROC-AUC</span><small><span data-bind="model.test_customers" data-fmt="int">—</span> held-out customers</small></div>
+          <div class="metric"><b data-bind="model.test_brier" data-fmt="dec4">—</b><span>Brier score</span><small>Sigmoid-calibrated probabilities</small></div>
+          <div class="metric"><b id="lift-top1">—</b><span>Top-1% lift</span><small>Churn rate vs. base in highest-risk 1%</small></div>
+        </div>
+
+        <div class="cards-2">
+          <div class="chart-card">
+            <div class="chart-head"><h3>Model selection (3-fold CV PR-AUC ± 1 SD)</h3></div>
+            <div id="cv-chart" class="chart" role="img" aria-label="Cross-validated PR-AUC by model"></div>
+            <p class="note">Gradient boosting scored slightly higher, but its lead is inside one fold standard deviation, so the simpler, more stable logistic regression was selected and kept frozen.</p>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head"><h3>What drives predicted churn (mean |SHAP|)</h3></div>
+            <div id="shap-chart" class="chart" role="img" aria-label="Global SHAP feature importance"></div>
+            <p class="note">Exact linear SHAP, also shown per customer in the app. SHAP explains the model’s ranking, not causal effects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Walkthrough -->
+    <section class="section" id="walkthrough">
+      <div class="wrap">
+        <p class="eyebrow">Product walkthrough</p>
+        <h2>Four workspaces, one consistent set of numbers.</h2>
+        <div class="tabs" role="tablist" aria-label="Application pages">
+          <button role="tab" class="tab is-active" data-tab="0" aria-selected="true"><span>01</span>Executive Overview</button>
+          <button role="tab" class="tab" data-tab="1" aria-selected="false"><span>02</span>Customer Explorer</button>
+          <button role="tab" class="tab" data-tab="2" aria-selected="false"><span>03</span>Strategy Simulator</button>
+          <button role="tab" class="tab" data-tab="3" aria-selected="false"><span>04</span>Analytics Copilot</button>
+        </div>
+        <div class="walk">
+          <div class="walk-copy" id="walk-copy"></div>
+          <figure class="frame walk-shot">
+            <div class="frame-bar"><i></i><i></i><i></i><span id="walk-caption">RevenueIQ</span></div>
+            <img id="walk-img" src="assets/screens/overview.jpg" alt="" width="1440" height="1000" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section class="section alt" id="demo">
+      <div class="wrap narrow">
+        <p class="eyebrow">Video demo</p>
+        <h2>Product tour</h2>
+        <div class="video" id="video-slot">
+          <div class="video-placeholder">
+            <span class="play" aria-hidden="true">▶</span>
+            <b>Demo video coming soon</b>
+            <small>Meanwhile, explore the live app or the screenshots above.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA + methodology -->
+    <section class="section" id="links">
+      <div class="wrap cta-grid">
+        <div class="cta-card">
+          <p class="eyebrow light">Try it</p>
+          <h2>Explore RevenueIQ yourself</h2>
+          <p>Search any of 100,000 customers, run budget scenarios, and ask the Intelligent Analytics Copilot business questions. It runs entirely offline, with no API keys.</p>
+          <div class="hero-cta">
+            <a class="btn btn-white btn-lg js-live-link" href="#" target="_blank" rel="noopener">Open the live app →</a>
+            <a class="btn btn-outline-white btn-lg js-repo-link" href="#" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <p class="microcopy light" id="live-status"></p>
+        </div>
+        <div class="method">
+          <h3>Methodology &amp; disclosures</h3>
+          <ul>
+            <li><b>Synthetic data.</b> Public 100,000-customer SaaS dataset; no real companies or people.</li>
+            <li><b>Simulated outcomes.</b> Retained revenue and profit are expected values under configurable assumptions, not realized results or causal uplift.</li>
+            <li><b>Cross-sectional snapshot.</b> No churn dates, so validation uses a random stratified split, not a temporal backtest.</li>
+            <li><b>Frozen model.</b> The app never retrains; it loads the validated pipeline and saved metrics.</li>
+            <li><b>Next step before scaling.</b> Measure real offer effectiveness with a 50/50 randomized holdout (~<span data-bind="model.experiment_per_arm" data-fmt="int">—</span> accounts per arm to detect a 2-point churn drop).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>RevenueIQ · Portfolio project by Nathalia · Synthetic data, simulated outcomes</span>
+      <span>Numbers generated by <code>scripts/build_showcase_data.py</code> from the frozen model</span>
+    </div>
+  </footer>
+
+  <script src="data/showcase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
